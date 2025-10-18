@@ -1,0 +1,13 @@
+FROM node:20-bullseye
+
+WORKDIR /app
+
+COPY app/package*.json ./  
+
+RUN npm install --omit=dev
+
+COPY app/ .
+
+EXPOSE 8080
+
+CMD ["npm", "run", "start-server"]

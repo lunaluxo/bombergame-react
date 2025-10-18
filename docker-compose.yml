@@ -1,0 +1,71 @@
+version: "3.9"
+
+services:
+  reverse-proxy:
+    image: jwilder/nginx-proxy
+    container_name: nginx-proxy
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - certs:/etc/nginx/certs:rw
+      - vhost:/etc/nginx/vhost.d:rw
+      - html:/usr/share/nginx/html:rw
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+    restart: always
+    networks:
+      - webproxy
+
+  letsencrypt:
+    image: jrcs/letsencrypt-nginx-proxy-companion
+    container_name: nginx-proxy-le
+    depends_on:
+      - reverse-proxy
+    environment:
+      - NGINX_PROXY_CONTAINER=nginx-proxy
+    volumes:
+      - certs:/etc/nginx/certs:rw
+      - vhost:/etc/nginx/vhost.d:rw
+      - html:/usr/share/nginx/html:rw
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    restart: always
+    networks:
+      - webproxy
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    ports:
+      - "6379:6379"
+    restart: always
+    networks:
+      - webproxy
+
+  bombergame:
+    build: .
+    container_name: bombergame
+    environment:
+      VIRTUAL_HOST: bombergame.fun,www.bombergame.fun
+      LETSENCRYPT_HOST: bombergame.fun,www.bombergame.fun
+      VIRTUAL_PORT: 8080
+      LETSENCRYPT_EMAIL: rybalkovitalij0@gmail.com
+      TRUST_PROXY: "true"
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: "dc5c76e0a542b0e7c9050f56b7a233914f57b6d71c04c69135a7d55e7f1098b03e0b9b6fc16a07a96fdd73df7b8f219eb4"
+    expose:
+      - "8080"
+    restart: always
+    networks:
+      - webproxy
+    volumes:
+      - ./app:/app
+      - /app/node_modules
+
+volumes:
+  certs:
+  vhost:
+  html:
+
+networks:
+  webproxy:
+    external: true
