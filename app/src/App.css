@@ -1,42 +1,41 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', 'Roboto', 'Arial', sans-serif;
+    color: #eef3f8;
+    background: #181b22;
+    background:
+      repeating-linear-gradient(135deg, rgba(255,255,255,0.016) 0 2px, transparent 2px 38px),
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.013) 0 1.5px, transparent 1.5px 31px),
+      radial-gradient(ellipse at 83vw 13vh, rgba(34, 64, 116, 0.21) 0 200px, transparent 370px 100%),
+      radial-gradient(ellipse at 18vw 87vh, rgba(51, 98, 203, 0.13) 0 140px, transparent 340px 100%),
+      linear-gradient(120deg, #181b22 0%, #232838 60%, #191e22 100%);
+    background-blend-mode: overlay, overlay, lighten, lighten, normal;
+    box-sizing: border-box;
+    transition: background 0.6s cubic-bezier(.4,2,.6,1);
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.header {
+    background: linear-gradient(to bottom, #23272f 0%, #363a45 100%);
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    box-shadow: 0 4px 18px rgba(44, 47, 59, 0.22);
+    z-index: 9;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.header-txt {
+    color: #e7fafd;
+    display: inline-block;
+    font-weight: 800;
+    font-size: 1.25rem;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.30), 0 0 8px rgba(50, 180, 200, 0.12);
+    user-select: none;
+    letter-spacing: 3px;
 }
 
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-}
