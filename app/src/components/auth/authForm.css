@@ -1,0 +1,109 @@
+:root{
+    --bg: #0f1720;
+    --card: rgba(255,255,255,0.04);
+    --accent: #4fd1c5;
+    --muted: rgba(255,255,255,0.65);
+    --error: #ff6b6b;
+    --gap: 12px;
+  }
+  
+  .auth-form {
+    width: 100%;
+    max-width: 360px;     
+    padding: 20px;
+    background: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  
+  .auth-form__title {
+    margin: 0 0 6px;
+    color: #eef3f8;
+    font-size: 1.1rem;
+    letter-spacing: 0.6px;
+    text-align: center;
+  }
+  
+  .auth-form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  
+  .auth-form__label {
+    font-size: 0.85rem;
+    color: rgba(230, 240, 255, 0.85);
+  }
+  
+  .auth-form__input {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.02);
+    color: #eef3f8;
+    padding: 10px 12px;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: border-color .15s ease, box-shadow .15s ease;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .auth-form__input:focus {
+    border-color: rgba(79, 209, 197, 0.95);
+    box-shadow: 0 6px 16px rgba(79,209,197,0.08);
+  }
+  
+  .auth-form__input.is-invalid {
+    border-color: var(--error);
+    box-shadow: 0 6px 14px rgba(255,107,107,0.06);
+  }
+  
+  .auth-form__error {
+    color: var(--error);
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  
+  .auth-form__controls {
+    display: flex;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  
+  .btn {
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: transform .06s ease, opacity .12s ease;
+  }
+  
+  .btn--primary {
+    background: linear-gradient(90deg, #2bd6c7, #1fb6b0);
+    color: #052023;
+    box-shadow: 0 6px 18px rgba(19, 200, 180, 0.12);
+  }
+  
+  .btn--primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  @media (max-width: 420px) {
+    .auth-form {
+      padding: 16px;
+      max-width: 94%;
+    }
+  }
+  

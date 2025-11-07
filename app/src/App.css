@@ -39,3 +39,32 @@ body {
     letter-spacing: 3px;
 }
 
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.authBlock {
+    background: #ffffff09;
+    width: 85vw;
+    height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 20px;
+    flex-wrap: wrap;
+    gap: 200px;
+}
+
+@media (max-width: 600px) {
+    html, body {
+        overflow: hidden;
+    }
+    .authBlock {
+        width: 90vw;
+        height: 60vh;
+    }
+}

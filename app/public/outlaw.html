@@ -1,0 +1,1215 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outlaw Store - Professional Software Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --inferno-gradient: linear-gradient(135deg, #ff6b35 0%, #ff8e53 100%);
+            --outlaw-gradient: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 100%);
+        }
+        body {
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        header {
+            background: var(--card-bg);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-link:hover {
+            background: var(--light);
+            color: var(--primary);
+        }
+        .nav-link.active {
+            background: var(--primary);
+            color: white;
+        }
+        .language-switcher {
+            display: flex;
+            background: var(--light);
+            border-radius: 8px;
+            padding: 4px;
+            border: 1px solid var(--border);
+        }
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .hero {
+            background: var(--gradient);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 60px;
+            border-radius: 0 0 20px 20px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section {
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-weight: 600;
+        }
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .product-card {
+            background: var(--card-bg, #fff);
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(20, 20, 40, 0.08);
+            border: 1px solid var(--border, #e5e7eb);
+            transition: box-shadow 0.18s cubic-bezier(0.4,0,0.2,1), transform 0.13s;
+            position: relative;
+            overflow: hidden;
+            flex: 1 1 320px;
+            min-width: 300px;
+            max-width: 380px;
+        }
+        .product-card:hover {
+            box-shadow: 0 6px 28px rgba(0,0,0,0.12);
+            transform: translateY(-3px) scale(1.018);
+        }
+        .product-header {
+            color: #23242b;
+            padding: 18px;
+            text-align: center;
+            position: relative;
+            background: var(--product-header-bg, #f9fafb);
+            border-bottom: 1px solid var(--border, #e5e7eb);
+        }
+        .product-header.outlaw {
+            background: var(--outlaw-gradient);
+            color: #fff;
+        }
+        .product-header.inferno {
+            background: var(--inferno-gradient);
+            color: #fff;
+        }
+        .product-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .product-title {
+            font-size: 1.18rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: 0.01em;
+        }
+        .product-subtitle {
+            opacity: 0.85;
+            font-size: 0.93rem;
+        }
+        .product-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 14px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            box-shadow: 0 1px 5px rgba(30,30,60,0.08);
+        }
+        .badge-new { background: var(--success, #22c55e);}
+        .badge-popular { background: var(--accent, #fbbf24);}
+        .badge-hot { background: var(--danger, #f43f5e);}
+        .product-content {
+            padding: 18px;
+        }
+        .features-list {
+            list-style: none;
+            margin: 0 0 14px 0;
+            padding: 0;
+        }
+        .features-list li {
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--text-light, #6b7280);
+            font-size: 0.97rem;
+        }
+        .features-list li i {
+            color: var(--success, #22c55e);
+            font-size: 0.91rem;
+        }
+        .pricing-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 19px;
+        }
+        .price-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 13px;
+            background: var(--light, #f3f4f6);
+            border-radius: 7px;
+            border: 1px solid var(--border, #e5e7eb);
+            cursor: pointer;
+            transition: background 0.16s, border-color 0.16s;
+            position: relative;
+            font-size: 0.98rem;
+        }
+        .price-option:hover, .price-option.active {
+            border-color: var(--primary, #6366f1);
+            background: #eef2ff;
+        }
+        .price-option.active::before {
+            content: "";
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 5px;
+            background: var(--primary, #6366f1);
+            border-radius: 5px 0 0 3px;
+        }
+        .price-duration {
+            font-weight: 550;
+            color: var(--dark, #23242b);
+        }
+        .price-amount {
+            font-weight: 600;
+            color: var(--primary, #6366f1);
+            font-size: 1rem;
+        }
+        .price-usd {
+            font-size: 0.85em;
+            color: var(--text-light, #9ca3af);
+            margin-left: 5px;
+        }
+        .buy-buttons {
+            display: flex;
+            gap: 7px;
+            margin-bottom: 10px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: var(--light);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: var(--border);
+            transform: translateY(-2px);
+        }
+        .btn-telegram {
+            background: #0088cc;
+            color: white;
+        }
+        .btn-telegram:hover {
+            background: #0077b5;
+            transform: translateY(-2px);
+        }
+        .btn-funpay {
+            background: linear-gradient(135deg, #ff6b35, #ff8e53);
+            color: white;
+        }
+        .btn-funpay:hover {
+            background: linear-gradient(135deg, #e55a2b, #e57a43);
+            transform: translateY(-2px);
+        }
+        .details-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 10px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .details-btn:hover {
+            color: var(--primary-dark);
+        }
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .payment-method {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            flex: 1 1 200px;
+            min-width: 150px;
+        }
+        .payment-method:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .payment-method.active {
+            border-color: var(--primary);
+            background: #f0f7ff;
+        }
+        .payment-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        .payment-details {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary);
+            display: none;
+        }
+        .payment-details.active {
+            display: block;
+        }
+        .payment-info {
+            font-family: monospace;
+            background: var(--dark);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            word-break: break-all;
+            position: relative;
+        }
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        .copy-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .copy-btn.copied {
+            background: var(--success);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px;
+            border-radius: 16px 16px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+        .modal-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        .close {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            opacity: 0.8;
+        }
+        .modal-body {
+            padding: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .bank-details {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        .contact-section {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        .contact-card {
+            text-align: center;
+            padding: 25px;
+            background: var(--light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            flex: 1 1 250px;
+            min-width: 250px;
+        }
+        .contact-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        .contact-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .contact-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .contact-link:hover {
+            color: var(--primary-dark);
+        }
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 30px;
+            margin-top: auto;
+        }
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        .footer-section {
+            flex: 1 1 250px;
+            min-width: 250px;
+        }
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: white;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover {
+            color: white;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+        }
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1001;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .toast.error {
+            background: var(--danger);
+        }
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .products-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .product-card {
+                max-width: 100%;
+            }
+            .buy-buttons {
+                flex-direction: column;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .contact-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-card {
+                max-width: 100%;
+            }
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            .payment-methods {
+                flex-direction: column;
+            }
+            .payment-method {
+                min-width: 100%;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+            .footer-section {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiM4QjVDRjYiLz4KPHBhdGggZD0iTTI1IDE1TDE1IDI1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTUgMTVMIDI1IDI1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Outlaw Store">
+                    <span data-i18n="siteName">Outlaw Store</span>
+                </a>
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <div class="nav-links">
+                        <a href="profile.php" class="nav-link">
+                            <i class="fas fa-user"></i> <span data-i18n="profile">Профиль</span>
+                        </a>
+                    </div>
+                    <div class="language-switcher">
+                        <button class="lang-btn active" data-lang="ru">RU</button>
+                        <button class="lang-btn" data-lang="en">EN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero">
+        <div class="container">
+            <h1 data-i18n="heroTitle">Professional Software Solutions</h1>
+            <p data-i18n="heroSubtitle">High-quality software products for your needs with guaranteed security and performance</p>
+        </div>
+    </section>
+    <div class="container">
+        <section class="section">
+            <h2 class="section-title" data-i18n="ourProducts">Наши продукты</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-badge badge-hot">HOT</div>
+                    <div class="product-header outlaw">
+                        <div class="product-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="product-title">Outlaw</h3>
+                        <p class="product-subtitle">Premium Loader • Safe Antiban</p>
+                    </div>
+                    <div class="product-content">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> <span data-i18n="outlawFeature1">ESP (новая версия)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="outlawFeature2">AimBot + BT (до 300м)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="outlawFeature3">MemoryHack (безопасный)</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="outlawFeature4">Custom ESP</span></li>
+                            <li><i class="fas fa-check"></i> <span data-i18n="outlawFeature5">Встроенный Safe Antiban</span></li>
+                        </ul>
+                        <div class="pricing-options" id="outlaw-prices">
+                            <div class="price-option active" data-days="1" data-product="outlaw" data-amount="150">
+                                <span class="price-duration"><span data-i18n="1day">1 день</span></span>
+                                <span class="price-amount">150₽<span class="price-usd">(~2$)</span></span>
+                            </div>
+                            <div class="price-option" data-days="7" data-product="outlaw" data-amount="750">
+                                <span class="price-duration"><span data-i18n="7days">7 дней</span></span>
+                                <span class="price-amount">750₽<span class="price-usd">(~9$)</span></span>
+                            </div>
+                            <div class="price-option" data-days="30" data-product="outlaw" data-amount="1500">
+                                <span class="price-duration"><span data-i18n="30days">30 дней</span></span>
+                                <span class="price-amount">1500₽<span class="price-usd">(~17$)</span></span>
+                            </div>
+                        </div>
+                        <div class="buy-buttons">
+                            <button class="btn btn-primary buy-btn" data-product="Outlaw">
+                                <i class="fas fa-credit-card"></i> <span data-i18n="buyNow">Купить сейчас</span>
+                            </button>
+                            <a href="#" class="btn btn-secondary details-btn">
+                                <i class="fas fa-info-circle"></i> <span data-i18n="detailsBtn">Подробнее</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-badge badge-hot">BEST</div>
+                    <div class="product-header inferno">
+                        <div class="product-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3 class="product-title">Outlaw Inferno</h3>
+                        <p class="product-subtitle">SAFE MOD Android 32bit</p>
+                    </div>
+                    <div class="product-content">
+                        <ul class="features-list">
+                            <li><i class="fas fa-check"></i> Умный аим на 200 м+</li>
+                            <li><i class="fas fa-check"></i> ВХ паутина (линии к врагам)</li>
+                            <li><i class="fas fa-check"></i> Быстрые обновления</li>
+                            <li><i class="fas fa-check"></i> Отображение расстояния до лут-боксов</li>
+                            <li><i class="fas fa-check"></i> Скин-хак для персонажа</li>
+                            <li><i class="fas fa-check"></i> Указатель на игроков</li>
+                        </ul>
+                        <div class="pricing-options" id="inferno-prices">
+                            <div class="price-option active" data-days="1" data-product="inferno" data-amount="190">
+                                <span class="price-duration">1 день</span>
+                                <span class="price-amount">190₽<span class="price-usd">(~3$)</span></span>
+                            </div>
+                            <div class="price-option" data-days="7" data-product="inferno" data-amount="900">
+                                <span class="price-duration">7 дней</span>
+                                <span class="price-amount">900₽<span class="price-usd">(~10$)</span></span>
+                            </div>
+                            <div class="price-option" data-days="30" data-product="inferno" data-amount="1800">
+                                <span class="price-duration">30 дней</span>
+                                <span class="price-amount">1800₽<span class="price-usd">(~20$)</span></span>
+                            </div>
+                        </div>
+                        <div class="buy-buttons">
+                            <button class="btn btn-primary buy-btn" data-product="Outlaw VIP">
+                                <i class="fas fa-credit-card"></i> <span>Купить сейчас</span>
+                            </button>
+                            <button class="btn btn-secondary" onclick="showToast('Скоро появится!', 'info')">
+                                <i class="fas fa-info-circle"></i> <span>Подробнее</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="section">
+            <div class="contact-section">
+                <h2 class="section-title" data-i18n="contactsSupport">Contacts & Support</h2>
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h3 class="contact-title" data-i18n="resellerContact">Reseller / Contact</h3>
+                        <a href="https://t.me/Decaprioak" class="contact-link" target="_blank">@Decaprioak</a>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-comment-alt"></i>
+                        </div>
+                        <h3 class="contact-title" data-i18n="outlawReviews">Outlaw Reviews</h3>
+                        <a href="https://t.me/OutlawCheat" class="contact-link" target="_blank">@OutlawCheat</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-i18n="paymentTitle">Payment</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="bank-details">
+                    <p><strong data-i18n="product">Product:</strong> <span id="modal-product">-</span></p>
+                    <p><strong data-i18n="period">Period:</strong> <span id="modal-period">-</span></p>
+                    <p><strong data-i18n="amountToPay">Amount to pay:</strong> <span id="modal-amount">-</span></p>
+                </div>
+                <h4 data-i18n="choosePaymentMethod">Choose payment method:</h4>
+                <div class="payment-methods">
+                    <div class="payment-method active" data-method="card">
+                        <div class="payment-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div>Bank Card</div>
+                    </div>
+                    <div class="payment-method" data-method="sbp">
+                        <div class="payment-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div>SBP</div>
+                    </div>
+                    <div class="payment-method" data-method="crypto">
+                        <div class="payment-icon">
+                            <i class="fab fa-bitcoin"></i>
+                        </div>
+                        <div>Crypto</div>
+                    </div>
+                    <div class="payment-method" data-method="telegram">
+                        <div class="payment-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div>Telegram</div>
+                    </div>
+                </div>
+                <div class="payment-details active" id="card-details">
+                    <h5>Bank Cards</h5>
+                    <div class="bank-details">
+                        <p><strong>T-Bank (MIR):</strong></p>
+                        <div class="payment-info">
+                            2200 7020 0124 2101
+                            <button class="copy-btn" data-text="2200702001242101">Copy</button>
+                        </div>
+                        <p><strong>Ozon Bank (MIR):</strong></p>
+                        <div class="payment-info">
+                            2204 3206 7230 5887
+                            <button class="copy-btn" data-text="2204320672305887">Copy</button>
+                        </div>
+                        <p><strong>Recipient:</strong> Артём Х.</p>
+                    </div>
+                </div>
+                <div class="payment-details" id="crypto-details">
+                    <h5>Cryptocurrency</h5>
+                    <div class="bank-details">
+                        <p><strong>USDT (TRC20):</strong></p>
+                        <div class="payment-info">
+                            TBRSKEDzLrRcHp36FStuJ7iajsbBZVHg8s
+                            <button class="copy-btn" data-text="TBRSKEDzLrRcHp36FStuJ7iajsbBZVHg8s">Copy</button>
+                        </div>
+                        <p><strong>USDT (TON):</strong></p>
+                        <div class="payment-info">
+                            UQDr1Ae0fdL7-cNLTQe0wnGccR51ynfjeYfGVnDHdW2F_rGp
+                            <button class="copy-btn" data-text="UQDr1Ae0fdL7-cNLTQe0wnGccR51ynfjeYfGVnDHdW2F_rGp">Copy</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="payment-details" id="telegram-details">
+                    <h5>Telegram Payment</h5>
+                    <div class="bank-details">
+                        <p>Contact us directly in Telegram to complete the payment:</p>
+                        <a href="https://t.me/Decaprioak" class="btn btn-telegram" style="width: 100%; margin-top: 15px;">
+                            <i class="fab fa-telegram"></i> Contact @Decaprioak
+                        </a>
+                    </div>
+                </div>
+                <div class="payment-details" id="sbp-details">
+                    <h5>СБП (Система быстрых платежей)(Т-банк)</h5>
+                    <div class="bank-details">
+                        <p><strong>Phone Number:</strong></p>
+                        <div class="payment-info">
+                            +7 962 504-28-00
+                            <button class="copy-btn" data-text="+79624140230">Copy</button>
+                        </div>
+                        <p><strong>Recipient:</strong> Матвей Л.</p>
+                    </div>
+                </div>
+                <form id="paymentForm" enctype="multipart/form-data" style="margin-top: 20px;">
+                    <input type="hidden" name="product" id="form-product">
+                    <input type="hidden" name="period" id="form-period">
+                    <input type="hidden" name="amount" id="form-amount">
+                    <input type="hidden" name="payment_method" id="form-payment-method" value="card">
+                    <div class="form-group">
+                        <label for="telegram" data-i18n="yourTelegram">Your Telegram *</label>
+                        <input type="text" id="telegram" name="telegram" placeholder="@username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receipt" data-i18n="receiptScreenshot">Payment receipt screenshot *</label>
+                        <input type="file" id="receipt" name="receipt" accept="image/*,.pdf,.png,.jpg,.jpeg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment" data-i18n="commentOptional">Comment (optional)</label>
+                        <textarea id="comment" name="comment" placeholder="Additional information..." rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        <i class="fas fa-paper-plane"></i> <span data-i18n="submitRequest">Submit Request</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="toast" class="toast"></div>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="siteName">Outlaw Store</h3>
+                    <p data-i18n="footerDescription">Professional software solutions with quality and security guarantee.</p>
+                    <div class="social-links">
+                        <a href="https://t.me/Decaprioak" class="social-link" target="_blank">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                        <a href="https://funpay.com/users/12846250/" class="social-link" target="_blank">
+                            <i class="fas fa-shopping-cart"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="products">Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/outlawfiles">Outlaw Files</a></li>
+                        <li><a href="#">Outlaw</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="support">Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://t.me/Decaprioak" data-i18n="techSupport">Technical Support</a></li>
+                        <li><a href="https://t.me/OutlawCheat" data-i18n="outlawReviews">Outlaw Reviews</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Outlaw Store. <span data-i18n="allRights">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        const translations = {
+            ru: {
+                "siteName": "Outlaw Store",
+                "profile": "Профиль",
+                "heroTitle": "Профессиональные программные решения",
+                "heroSubtitle": "Высококачественные программные продукты для ваших нужд с гарантией безопасности и производительности",
+                "ourProducts": "Наши продукты",
+                "newBadge": "NEW",
+                "popularBadge": "ПОПУЛЯРНЫЙ",
+                "buyNow": "Купить сейчас",
+                "outlawSubtitle": "Premium Loader • Safe Antiban",
+                "outlawFeature1": "ESP (новая версия)",
+                "outlawFeature2": "AimBot + BT (до 300м)",
+                "outlawFeature3": "MemoryHack (безопасный)",
+                "outlawFeature4": "Custom ESP",
+                "outlawFeature5": "Встроенный Safe Antiban",
+                "1day": "1 день",
+                "3days": "3 дня",
+                "7days": "7 дней",
+                "14days": "14 дней",
+                "30days": "30 дней",
+                "60days": "60 дней",
+                "lifetime": "Навсегда",
+                "detailsBtn": "Подробнее",
+                "paymentTitle": "Оплата",
+                "product": "Продукт",
+                "period": "Период",
+                "amountToPay": "Сумма к оплате",
+                "choosePaymentMethod": "Выберите способ оплаты",
+                "yourTelegram": "Ваш Telegram",
+                "receiptScreenshot": "Скриншот чека об оплате",
+                "commentOptional": "Комментарий (отзыв)",
+                "submitRequest": "Отправить заявку",
+                "contactsSupport": "Контакты и поддержка",
+                "resellerContact": "Реселлер / Связь",
+                "store": "Магазин",
+                "outlawReviews": "Отзывы Outlaw",
+                "footerDescription": "Профессиональные программные решения с гарантией качества и безопасности.",
+                "products": "Продукты",
+                "rebranding": "Rebranding",
+                "support": "Поддержка",
+                "techSupport": "Техническая поддержка",
+                "allRights": "Все права защищены."
+            },
+            en: {
+                "siteName": "Outlaw Store",
+                "profile": "Profile",
+                "heroTitle": "Professional Software Solutions",
+                "heroSubtitle": "High-quality software products for your needs with guaranteed security and performance",
+                "ourProducts": "Our Products",
+                "newBadge": "NEW",
+                "popularBadge": "POPULAR",
+                "buyNow": "Buy Now",
+                "outlawSubtitle": "Private Mod • Android 9-16",
+                "outlawFeature1": "Aimbot — precise and smooth aiming",
+                "outlawFeature2": "Wallhack (WH) — visibility through obstacles",
+                "outlawFeature3": "Memory — stability and optimization",
+                "outlawFeature4": "SkinHack — skin customization",
+                "outlawFeature5": "Stealth Mode — anti-detection protection",
+                "1day": "1 day",
+                "3days": "3 days",
+                "7days": "7 days",
+                "14days": "14 days",
+                "30days": "30 days",
+                "60days": "60 days",
+                "lifetime": "Lifetime",
+                "detailsBtn": "Details",
+                "paymentTitle": "Payment",
+                "product": "Product",
+                "period": "Period",
+                "amountToPay": "Amount to pay",
+                "choosePaymentMethod": "Choose payment method",
+                "yourTelegram": "Your Telegram",
+                "receiptScreenshot": "Payment receipt screenshot",
+                "commentOptional": "Comment (optional)",
+                "submitRequest": "Submit Request",
+                "contactsSupport": "Contacts & Support",
+                "resellerContact": "Reseller / Contact",
+                "store": "Store",
+                "outlawReviews": "Outlaw Reviews",
+                "outlawReviews": "Outlaw Reviews",
+                "footerDescription": "Professional software solutions with quality and security guarantee.",
+                "products": "Products",
+                "rebranding": "Rebranding",
+                "support": "Support",
+                "techSupport": "Technical Support",
+                "allRights": "All rights reserved."
+            }
+        };
+        document.addEventListener('DOMContentLoaded', function() {
+            let currentLang = 'ru';
+            let currentProduct = '';
+            let currentPeriod = '';
+            let currentAmount = '';
+            function switchLanguage(lang) {
+                currentLang = lang;
+                document.querySelectorAll('.lang-btn').forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.lang === lang);
+                });
+                document.querySelectorAll('[data-i18n]').forEach(element => {
+                    const key = element.getAttribute('data-i18n');
+                    if (translations[lang][key]) {
+                        element.textContent = translations[lang][key];
+                    }
+                });
+            }
+            document.querySelectorAll('.price-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const product = this.dataset.product;
+                    const days = this.dataset.days;
+                    this.parentElement.querySelectorAll('.price-option').forEach(opt => {
+                        opt.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+            const modal = document.getElementById('paymentModal');
+            const closeBtn = document.querySelector('.close');
+            const buyBtns = document.querySelectorAll('.buy-btn');
+            const paymentForm = document.getElementById('paymentForm');
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            const paymentDetails = document.querySelectorAll('.payment-details');
+            buyBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const product = this.dataset.product;
+                    const activePrice = this.closest('.product-card').querySelector('.price-option.active');
+                    if (activePrice) {
+                        currentProduct = product;
+                        currentPeriod = activePrice.querySelector('.price-duration').textContent;
+                        currentAmount = activePrice.dataset.amount;
+                        document.getElementById('modal-product').textContent = currentProduct;
+                        document.getElementById('modal-period').textContent = currentPeriod;
+                        document.getElementById('modal-amount').textContent = currentAmount + '₽';
+                        document.getElementById('form-product').value = currentProduct;
+                        document.getElementById('form-period').value = currentPeriod;
+                        document.getElementById('form-amount').value = currentAmount;
+                        modal.style.display = 'block';
+                    }
+                });
+            });
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', function() {
+                    const methodType = this.dataset.method;
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    this.classList.add('active');
+                    paymentDetails.forEach(detail => detail.classList.remove('active'));
+                    document.getElementById(`${methodType}-details`).classList.add('active');
+                    document.getElementById('form-payment-method').value = methodType;
+                });
+            });
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const text = this.dataset.text;
+                    const originalText = this.textContent;
+                    navigator.clipboard.writeText(text).then(() => {
+                        this.textContent = 'Copied!';
+                        this.classList.add('copied');
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.classList.remove('copied');
+                        }, 2000);
+                        showToast('Text copied to clipboard!', 'success');
+                    }).catch(err => {
+                        showToast('Failed to copy text', 'error');
+                    });
+                });
+            });
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            function showToast(message, type = 'success') {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.className = 'toast';
+                if (type === 'error') {
+                    toast.classList.add('error');
+                }
+                toast.classList.add('show');
+                setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+            paymentForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const telegramInput = document.getElementById('telegram');
+                let telegramValue = telegramInput.value.trim();
+                if (telegramValue.startsWith('@')) {
+                    telegramValue = telegramValue.substring(1);
+                }
+                const telegramRegex = /^[a-zA-Z0-9_]{5,32}$/;
+                if (!telegramRegex.test(telegramValue)) {
+                    showToast(currentLang === 'ru' ? 
+                        '❌ Неверный формат Telegram username. Допустимы только буквы, цифры и подчеркивания (5-32 символа).' :
+                        '❌ Invalid Telegram username format. Only letters, numbers and underscores allowed (5-32 characters).', 'error');
+                    telegramInput.focus();
+                    return;
+                }
+                telegramInput.value = telegramValue;
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + 
+                                     (currentLang === 'ru' ? 'Отправка...' : 'Sending...');
+                submitBtn.disabled = true;
+                try {
+                    const formData = new FormData(this);
+                    const activePaymentMethod = document.querySelector('.payment-method.active');
+                    if (activePaymentMethod) {
+                        formData.append('payment_method', activePaymentMethod.dataset.method);
+                    } else {
+                        formData.append('payment_method', 'card');
+                    }
+                    const response = await fetch('payment.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const result = await response.json();
+                    if (result.success) {
+                        showToast(currentLang === 'ru' ? 
+                            '✅ Заявка отправлена! Мы свяжемся с вами в Telegram в течение 15 минут.' :
+                            '✅ Request sent! We will contact you on Telegram within 15 minutes.', 'success');
+                        modal.style.display = 'none';
+                        this.reset();
+                        paymentMethods.forEach(m => m.classList.remove('active'));
+                        paymentDetails.forEach(d => d.classList.remove('active'));
+                        document.querySelector('.payment-method[data-method="card"]').classList.add('active');
+                        document.getElementById('card-details').classList.add('active');
+                        document.getElementById('form-payment-method').value = 'card';
+                    } else {
+                        throw new Error(result.message);
+                    }
+                } catch (error) {
+                    showToast(currentLang === 'ru' ?
+                        '❌ Ошибка: ' + error.message :
+                        '❌ Error: ' + error.message, 'error');
+                } finally {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchLanguage(this.dataset.lang);
+                });
+            });
+            switchLanguage('ru');
+        });
+    </script>
+</body>
+</html>
